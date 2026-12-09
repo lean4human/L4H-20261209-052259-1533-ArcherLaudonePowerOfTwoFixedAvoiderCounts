@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first successor of a fixed point is the starting label, so its singleton cycle is retained. A cycle of length p.length returns at the last successor tested.",
+      "clause": "fundamental-bijection",
+      "conclusion": "TakeWhile stops when the starting label returns. The filter keeps the unique maximum from each cycle, and flatMap concatenates the selected cycles in increasing order of those maxima.",
+      "definitions": "The image of a one-based label x is the entry at zero-based index x - 1. Iterating that image traces the permutation cycle in its forward direction.",
+      "dependencies": "List range, indexed lookup, iteration, filtering and concatenation implement the construction. The count's permutation condition supplies the finite domain on which the fallback value is unused.",
+      "hypotheses": "For the counted words the permutation condition makes lookup valid and confines the orbit of each label to the same interval. Every cycle returns within p.length steps.",
+      "nonvacuity": "On legal words every label belongs to a cycle and appears exactly once in the concatenation. The page 2 example after increasing relabeling was checked against the frozen function in Lean.",
+      "quantifiers": "The cycle construction applies to any permutation word of a given finite size and scans every label as a potential maximum.",
+      "scope_and_credit": "This is the fundamental bijection specified by Archer and Laudone in Section 2, page 2. The paper there credits its standard cycle-form convention to reference 14, page 30.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For lengths one and two there can be no embedding of three positions. At length three the sole sequence of positions is the entire word.",
+      "clause": "classical-avoidance",
+      "conclusion": "The existence predicate expresses an occurrence of the given length-three pattern. Its negation in the count is exactly the paper's classical avoidance condition.",
+      "definitions": "The strictly increasing order embedding selects the positions of a subsequence. Pairwise strict comparisons of entries and pattern values determine the same relative order.",
+      "dependencies": "The Lean expression uses finite indices to make lookup valid and a Mathlib order embedding for strict increase. Pairwise comparisons use the usual orders on the labels.",
+      "hypotheses": "All counted words have distinct entries by the list permutation condition. The pattern has distinct values because sigma is an equivalence of Fin 3.",
+      "nonvacuity": "At length three, the identity pattern occurs in [1,2,3] and fails to occur in [3,2,1]. Thus the occurrence predicate can distinguish pattern order when positions exist.",
+      "quantifiers": "Lean quantifies over a choice of three positions and tests all pairs of their pattern indices. The surrounding conjecture quantifies over every permutation of Fin 3.",
+      "scope_and_credit": "Section 2, page 2 of the Archer–Laudone preprint defines classical patterns by arbitrary increasing positions. That definition determines the avoidance test used here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A permutation of least return time dividing k is fixed by the k-th iterate. The singleton word [1] avoids every length-three pattern and contributes at size one.",
+      "clause": "fixed-avoider-count",
+      "conclusion": "Set.ncard returns the number of elements of the finite intersection of those predicates, which is f_n^k(sigma) as defined on page 15.",
+      "definitions": "The three predicates express membership in S_n, avoidance of sigma in the starting word, and return to that word under k successive applications of theta.",
+      "dependencies": "Finite cardinality is provided by Mathlib Set.ncard. Finiteness follows from containment in the finset obtained from the list of permutations of List.range' 1 n.",
+      "hypotheses": "Each counted word must satisfy all three predicates. For the conjecture the iteration count is a power of two with exponent at least two, and the word length is positive.",
+      "nonvacuity": "The set is a subset of the finite family of all permutations of a single fixed list. At size one the set contains exactly [1] for either iterate in the conjecture.",
+      "quantifiers": "For each size, iteration number and pattern, the set comprehension ranges over one-line words and the permutation condition restricts them to exactly one word per element of S_n.",
+      "scope_and_credit": "This is f_n^k from Section 5 of Archer and Laudone. Their Section 4 uses t_n^k for avoidance through successive images, and the two counting predicates are distinct.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first allowed exponents yield iteration four and the next gives eight. The formula includes equal exponents and all lengths one and two.",
+      "clause": "power-of-two-count-equality",
+      "conclusion": "The proposition is an equality of natural-number counts at the two stated iterates, preserving the equality sign and both nested superscripts printed on page 19.",
+      "definitions": "Each side calls the same finite counting function on the same n and sigma. The iteration inputs are the natural exponentiations 2 ^ i and 2 ^ j.",
+      "dependencies": "The proposition depends on the audited count, natural powers, and the usual iterates of the audited cycle map. It requires no imported theorem about the conjecture.",
+      "hypotheses": "The exponent bounds are independently 2 ≤ i and 2 ≤ j, and the size bound is 1 ≤ n. The type Equiv.Perm (Fin 3) supplies exactly the six allowable patterns.",
+      "nonvacuity": "The domain includes unequal exponents such as i = 2 and j = 3. The counts compare iterates four and eight on actual finite permutation sets, including singleton inputs.",
+      "quantifiers": "The statement is universal in i, j, n and sigma. The natural-number lower bounds express the same specified inputs as the printed integer inequalities.",
+      "scope_and_credit": "Archer and Laudone formulated this universal equality as Conjecture 5.9 in the fixed 2024 preprint. Their preceding results on the first and second iterates provide context.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5c2b8134433f9fe0339f3ddfd8aa3371287ec3021d5985e9f72fc92611dbe609",
+  "repository": "lean4human/L4H-20261209-052259-1533-ArcherLaudonePowerOfTwoFixedAvoiderCounts",
+  "reviewer_operation": "site-review-K8Ze0LCKlEytGTCPJiA924sGqvf4AtHzICFyA60ZDLM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four clauses account for the full statement of Conjecture 5.9 in arXiv:2407.06338v1, page 19, and its defining content on pages 2 and 15. The matching covers one-line permutations on [n], the maximum-first cycle map, classical length-three avoidance, return after the specified iterate, finite cardinality, every quantified input and lower bound, and equality at the two powers of two. The same four clauses appear in the frozen manuscript and the registered Lean file.",
+  "source_digest": "c1559b7611a358c41c924f972013b832b793b5c195b4cad151d2425fd8d910d7",
+  "target_id": "proposition"
+}
