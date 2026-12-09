@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a permutation $\\pi\\in S_n$, put each cycle in a form starting with its largest element, list the cycles in increasing order of their largest elements, and erase the parentheses. The resulting one-line permutation is $\\theta(\\pi)$, where $\\theta$ is the fundamental bijection.",
+      "id": "fundamental-bijection",
+      "lean_fragment": "def archerLaudoneCycleFrom (p : List ℕ) (m : ℕ) : List ℕ :=\n  let image := fun x : ℕ => p.getD (x - 1) 0\n  m :: ((List.range p.length).map (fun i => image^[i + 1] m)).takeWhile (· != m)\n\n/-- In standard cycle form each cycle starts at its maximum. Concatenate these cycles in\nincreasing order of their maxima to obtain the fundamental bijection. -/\ndef archerLaudoneTheta (p : List ℕ) : List ℕ :=\n  let cycle := archerLaudoneCycleFrom p\n  ((List.range' 1 p.length).filter (fun m => (cycle m).all (· ≤ m))).flatMap cycle",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The pattern $\\sigma$ ranges over all six elements of $S_3$. Avoidance means that the one-line notation of $\\pi$ contains no subsequence of three entries with the same relative order as $\\sigma$.",
+      "id": "classical-avoidance",
+      "lean_fragment": "def archerLaudoneContains (σ : Equiv.Perm (Fin 3)) (p : List ℕ) : Prop :=\n  ∃ positions : Fin 3 ↪o Fin p.length, ∀ a b : Fin 3,\n    p.get (positions a) < p.get (positions b) ↔ σ a < σ b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $f_n^k(\\sigma)$ for the number of permutations $\\pi\\in S_n$ whose one-line notation avoids $\\sigma$ and which satisfy $\\theta^k(\\pi)=\\pi$, where $\\theta^k$ denotes $k$ successive applications of $\\theta$.",
+      "id": "fixed-avoider-count",
+      "lean_fragment": "noncomputable def archerLaudoneFixedAvoiderCount\n    (n k : ℕ) (σ : Equiv.Perm (Fin 3)) : ℕ :=\n  {p : List ℕ | p.Perm (List.range' 1 n) ∧ ¬ archerLaudoneContains σ p ∧\n    archerLaudoneTheta^[k] p = p}.ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that for every $i,j\\ge 2$, every $n\\ge 1$, and every $\\sigma\\in S_3$,\n$$f_n^{2^i}(\\sigma)=f_n^{2^j}(\\sigma).$$",
+      "id": "power-of-two-count-equality",
+      "lean_fragment": "noncomputable def wishpool_target_prop : Prop :=\n  ∀ (i j n : ℕ) (σ : Equiv.Perm (Fin 3)), 2 ≤ i → 2 ≤ j → 1 ≤ n →\n    archerLaudoneFixedAvoiderCount n (2 ^ i) σ = archerLaudoneFixedAvoiderCount n (2 ^ j) σ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-350ed77b3272583f7bfaa313ab1118184d0b94ef",
+  "reading": {
+    "en": {
+      "contribution": "This target specifies the cycle-to-word map, classical pattern avoidance, and the finite count of avoiders fixed by each iterate. It records the proposed equality uniformly in the two exponents, the size, and the pattern.",
+      "credit": "Kassie Archer and Robert P. Laudone proposed Conjecture 5.9 in Pattern avoidance and the fundamental bijection, arXiv:2407.06338v1, page 19, dated 8 July 2024. Their Theorems 5.1, 5.2, 5.3 and 5.5 address the first two iterates.",
+      "motivation": "Archer and Laudone observed apparent coincidences among fixed-avoider counts as the number of iterations varies. Conjecture 5.9 singles out powers of two starting at four for every permutation size and every classical length-three pattern.",
+      "statement": "For a permutation $\\pi\\in S_n$, put each cycle in a form starting with its largest element, list the cycles in increasing order of their largest elements, and erase the parentheses. The resulting one-line permutation is $\\theta(\\pi)$, where $\\theta$ is the fundamental bijection. Write $f_n^k(\\sigma)$ for the number of permutations $\\pi\\in S_n$ whose one-line notation avoids $\\sigma$ and which satisfy $\\theta^k(\\pi)=\\pi$, where $\\theta^k$ denotes $k$ successive applications of $\\theta$.\n\nThe conjecture asserts that for every $i,j\\ge 2$, every $n\\ge 1$, and every $\\sigma\\in S_3$,\n$$f_n^{2^i}(\\sigma)=f_n^{2^j}(\\sigma).$$",
+      "title": "Archer–Laudone Conjecture 5.9 on fixed-avoider counts for power-of-two iterates"
+    },
+    "zh": {
+      "contribution": "Lean 目标逐一定义基本双射、经典模式避免及固定避模式排列的有限计数，并保留原猜想对两个指数、排列长度和模式的全部量词。",
+      "credit": "Kassie Archer 和 Robert P. Laudone 在 2024 年 7 月 8 日的预印本 arXiv:2407.06338v1 第 19 页提出猜想 5.9。两位作者在定理 5.1、5.2、5.3 和 5.5 中给出了第一、第二次迭代的相关计数。",
+      "motivation": "Archer 和 Laudone 在比较基本双射不同迭代次数的固定避模式排列计数时，观察到部分计数似乎相等。猜想 5.9 提出，从第四次迭代起，对任意排列长度和经典三元模式，迭代次数沿二的幂变化时计数保持不变。",
+      "statement": "对排列 $\\pi\\in S_n$，将每个循环的最大元素写在首位，按各循环最大元素的递增顺序排列这些循环，再去掉括号。所得单行排列为 $\\theta(\\pi)$，其中 $\\theta$ 是基本双射。记 $f_n^k(\\sigma)$ 为单行记法避开 $\\sigma$ 且满足 $\\theta^k(\\pi)=\\pi$ 的排列 $\\pi\\in S_n$ 的个数，其中 $\\theta^k$ 表示连续应用 $\\theta$ 共 $k$ 次。\n\n猜想断言，对任意 $i,j\\ge 2$、任意 $n\\ge 1$ 和任意 $\\sigma\\in S_3$，均有\n$$f_n^{2^i}(\\sigma)=f_n^{2^j}(\\sigma).$$",
+      "title": "Archer–Laudone 猜想 5.9 关于基本双射按二的幂迭代的固定避模式排列计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-052259-1533-ArcherLaudonePowerOfTwoFixedAvoiderCounts",
+  "review_scope": {
+    "boundary_cases": "The target begins at four iterations and includes the case i = j. Sizes one and two remain in the statement. Their length-three subsequence condition is impossible, and their permutations are fixed by theta.",
+    "correspondence": {
+      "conclusion": "Both sides count the same kind of finite set with the same size and pattern parameters. Only the iteration count changes between the two sides, from the natural power 2 ^ i to 2 ^ j.",
+      "correspondence": "For legal permutation words, following the images from a cycle maximum gives exactly one rotation of the cycle. Increasing cycle maxima give the concatenation in the paper. Strict order embeddings encode subsequences and the three conjuncts select exactly the counted permutations.",
+      "definitions": "The cycle form of theta and the classical subsequence order are on page 2. The finite set of avoiders fixed by the k-th iterate and its cardinality are defined at the start of Section 5 on page 15.",
+      "hypotheses": "The only numerical restrictions in the theorem are 2 ≤ i, 2 ≤ j and 1 ≤ n. Each counted word is a permutation of the interval from 1 through n, and the avoided pattern is a permutation of three labels.",
+      "reviewer": "site-review-K8Ze0LCKlEytGTCPJiA924sGqvf4AtHzICFyA60ZDLM",
+      "scope": "This registration covers all of Conjecture 5.9. Page 19 separately poses the sequence-equality classification in Question 5.8 and the comparison involving 3i in Conjecture 5.10. The adjacent conjectures and the unrestricted counts on page 20 have separate scopes.",
+      "source_statement": "Conjecture 5.9 on page 19 asserts equality of the two fixed-avoider counts at iterates 2^i and 2^j for every i,j at least two, n at least one, and sigma in S_3. The printed nested superscripts are visible in the versioned PDF."
+    },
+    "dependencies": "The frozen file uses Mathlib list ranges and permutations, finite indices and order embeddings, function iteration, and Set.ncard. The count set is finite as a subset of the permutations of a fixed finite word. The source comparison uses the fixed preprint's definitions.",
+    "domains": "The lower bounds identify the specified integer inputs with natural numbers. Lists permuting List.range' 1 n correspond bijectively to S_n, and adding one to the labels in Fin 3 identifies its six permutations with the classical patterns on {1,2,3}.",
+    "nonvacuity": "Each size admits the identity word and every pattern is a concrete permutation of three labels. In size one the word [1] contributes to both counts for every pattern. For larger sizes a zero count can occur as a genuine finite cardinality.",
+    "preparer": "site-publication-350ed77b3272583f7bfaa313ab1118184d0b94ef",
+    "reviewer": "site-review-K8Ze0LCKlEytGTCPJiA924sGqvf4AtHzICFyA60ZDLM",
+    "source_sha256": "c1559b7611a358c41c924f972013b832b793b5c195b4cad151d2425fd8d910d7",
+    "target_digest": "2b6758b8e72274684b784eb2a1829c8d64a4e8d6d9d219b5392ab69926b9f32c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kassie Archer",
+      "Robert P. Laudone"
+    ],
+    "locator": "Section 5, Conjecture 5.9, printed and PDF p. 19. The fixed-avoider count is defined on p. 15, and the fundamental bijection and classical patterns are defined in Section 2, p. 2.",
+    "path": "README.md",
+    "prior_credit": "Kassie Archer and Robert P. Laudone formulated Conjecture 5.9. Their Theorems 5.1, 5.2, 5.3 and 5.5 give fixed-avoider counts for the first and second iterates. On p. 19 they report apparent count coincidences and pose the equality for powers of two starting at four.",
+    "revision": "350ed77b3272583f7bfaa313ab1118184d0b94ef",
+    "sha256": "c1559b7611a358c41c924f972013b832b793b5c195b4cad151d2425fd8d910d7"
+  },
+  "source_digest": "c1559b7611a358c41c924f972013b832b793b5c195b4cad151d2425fd8d910d7",
+  "sources": {
+    "README.md": {
+      "sha256": "c1559b7611a358c41c924f972013b832b793b5c195b4cad151d2425fd8d910d7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fin.Basic\nimport Mathlib.Data.List.Range\nimport Mathlib.Data.Set.Card\nimport Mathlib.GroupTheory.Perm.Basic\nimport Mathlib.Order.Hom.Basic\n\nopen Function\n\n/-- The cycle containing `m`, read from `m` until it returns to `m`.\nA permutation written as a list `p` has image `p[x - 1]` at the label `x`. -/\ndef archerLaudoneCycleFrom (p : List ℕ) (m : ℕ) : List ℕ :=\n  let image := fun x : ℕ => p.getD (x - 1) 0\n  m :: ((List.range p.length).map (fun i => image^[i + 1] m)).takeWhile (· != m)\n\n/-- In standard cycle form each cycle starts at its maximum. Concatenate these cycles in\nincreasing order of their maxima to obtain the fundamental bijection. -/\ndef archerLaudoneTheta (p : List ℕ) : List ℕ :=\n  let cycle := archerLaudoneCycleFrom p\n  ((List.range' 1 p.length).filter (fun m => (cycle m).all (· ≤ m))).flatMap cycle\n\n/-- An occurrence of a classical length-three pattern is a subsequence with the same order. -/\ndef archerLaudoneContains (σ : Equiv.Perm (Fin 3)) (p : List ℕ) : Prop :=\n  ∃ positions : Fin 3 ↪o Fin p.length, ∀ a b : Fin 3,\n    p.get (positions a) < p.get (positions b) ↔ σ a < σ b\n\n/-- Count the permutations of `[n]` avoiding `σ` and fixed by the `k`-th iterate. -/\nnoncomputable def archerLaudoneFixedAvoiderCount\n    (n k : ℕ) (σ : Equiv.Perm (Fin 3)) : ℕ :=\n  {p : List ℕ | p.Perm (List.range' 1 n) ∧ ¬ archerLaudoneContains σ p ∧\n    archerLaudoneTheta^[k] p = p}.ncard\n\n/-- Archer–Laudone, arXiv:2407.06338v1, Conjecture 5.9. -/\nnoncomputable def wishpool_target_prop : Prop :=\n  ∀ (i j n : ℕ) (σ : Equiv.Perm (Fin 3)), 2 ≤ i → 2 ≤ j → 1 ≤ n →\n    archerLaudoneFixedAvoiderCount n (2 ^ i) σ = archerLaudoneFixedAvoiderCount n (2 ^ j) σ\n",
+    "state": "preparing",
+    "target_digest": "2b6758b8e72274684b784eb2a1829c8d64a4e8d6d9d219b5392ab69926b9f32c"
+  },
+  "target_id": "proposition"
+}
