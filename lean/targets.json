@@ -24,6 +24,30 @@
           "value": "该等式若成立，则对每个排列长度和每个三元模式，当迭代次数沿二的幂增大时，固定避模式排列的计数从第四次迭代起保持不变。"
         }
       },
+      "review": {
+        "boundary_cases": "The target begins at four iterations and includes the case i = j. Sizes one and two remain in the statement. Their length-three subsequence condition is impossible, and their permutations are fixed by theta.",
+        "correspondence": {
+          "conclusion": "Both sides count the same kind of finite set with the same size and pattern parameters. Only the iteration count changes between the two sides, from the natural power 2 ^ i to 2 ^ j.",
+          "correspondence": "For legal permutation words, following the images from a cycle maximum gives exactly one rotation of the cycle. Increasing cycle maxima give the concatenation in the paper. Strict order embeddings encode subsequences and the three conjuncts select exactly the counted permutations.",
+          "definitions": "The cycle form of theta and the classical subsequence order are on page 2. The finite set of avoiders fixed by the k-th iterate and its cardinality are defined at the start of Section 5 on page 15.",
+          "hypotheses": "The only numerical restrictions in the theorem are 2 ≤ i, 2 ≤ j and 1 ≤ n. Each counted word is a permutation of the interval from 1 through n, and the avoided pattern is a permutation of three labels.",
+          "reviewer": "site-review-K8Ze0LCKlEytGTCPJiA924sGqvf4AtHzICFyA60ZDLM",
+          "scope": "This registration covers all of Conjecture 5.9. Page 19 separately poses the sequence-equality classification in Question 5.8 and the comparison involving 3i in Conjecture 5.10. The adjacent conjectures and the unrestricted counts on page 20 have separate scopes.",
+          "source_statement": "Conjecture 5.9 on page 19 asserts equality of the two fixed-avoider counts at iterates 2^i and 2^j for every i,j at least two, n at least one, and sigma in S_3. The printed nested superscripts are visible in the versioned PDF."
+        },
+        "dependencies": "The frozen file uses Mathlib list ranges and permutations, finite indices and order embeddings, function iteration, and Set.ncard. The count set is finite as a subset of the permutations of a fixed finite word. The source comparison uses the fixed preprint's definitions.",
+        "domains": "The lower bounds identify the specified integer inputs with natural numbers. Lists permuting List.range' 1 n correspond bijectively to S_n, and adding one to the labels in Fin 3 identifies its six permutations with the classical patterns on {1,2,3}.",
+        "evidence": {
+          "audit_sha256": "f1718d5895622de4b2cc16ab6a6337fd0cf3972df449fe922e4bb27c421f088d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5c2b8134433f9fe0339f3ddfd8aa3371287ec3021d5985e9f72fc92611dbe609"
+        },
+        "nonvacuity": "Each size admits the identity word and every pattern is a concrete permutation of three labels. In size one the word [1] contributes to both counts for every pattern. For larger sizes a zero count can occur as a genuine finite cardinality.",
+        "preparer": "site-publication-350ed77b3272583f7bfaa313ab1118184d0b94ef",
+        "reviewer": "site-review-K8Ze0LCKlEytGTCPJiA924sGqvf4AtHzICFyA60ZDLM",
+        "source_sha256": "c1559b7611a358c41c924f972013b832b793b5c195b4cad151d2425fd8d910d7",
+        "target_digest": "2b6758b8e72274684b784eb2a1829c8d64a4e8d6d9d219b5392ab69926b9f32c"
+      },
       "source": {
         "authors": [
           "Kassie Archer",
@@ -35,7 +59,7 @@
         "revision": "350ed77b3272583f7bfaa313ab1118184d0b94ef",
         "sha256": "c1559b7611a358c41c924f972013b832b793b5c195b4cad151d2425fd8d910d7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2b6758b8e72274684b784eb2a1829c8d64a4e8d6d9d219b5392ab69926b9f32c"
     }
   }
