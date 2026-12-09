@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-052259-1533-ArcherLaudonePowerOfTwoFixedAvoiderCounts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a permutation $\\pi\\in S_n$, put each cycle in a form starting with its largest element, list the cycles in increasing order of their largest elements, and erase the parentheses. The resulting one-line permutation is $\\theta(\\pi)$, where $\\theta$ is the fundamental bijection. Write $f_n^k(\\sigma)$ for the number of permutations $\\pi\\in S_n$ whose one-line notation avoids $\\sigma$ and which satisfy $\\theta^k(\\pi)=\\pi$, where $\\theta^k$ denotes $k$ successive applications of $\\theta$.\n\nThe conjecture asserts that for every $i,j\\ge 2$, every $n\\ge 1$, and every $\\sigma\\in S_3$,\n$$f_n^{2^i}(\\sigma)=f_n^{2^j}(\\sigma).$$",
+          "title": "Archer–Laudone Conjecture 5.9 on fixed-avoider counts for power-of-two iterates",
+          "value": "The equality would establish that for each size and each length-three pattern the fixed-avoider count stabilizes at the fourth iterate along the powers of two."
+        },
+        "zh": {
+          "statement": "对排列 $\\pi\\in S_n$，将每个循环的最大元素写在首位，按各循环最大元素的递增顺序排列这些循环，再去掉括号。所得单行排列为 $\\theta(\\pi)$，其中 $\\theta$ 是基本双射。记 $f_n^k(\\sigma)$ 为单行记法避开 $\\sigma$ 且满足 $\\theta^k(\\pi)=\\pi$ 的排列 $\\pi\\in S_n$ 的个数，其中 $\\theta^k$ 表示连续应用 $\\theta$ 共 $k$ 次。\n\n猜想断言，对任意 $i,j\\ge 2$、任意 $n\\ge 1$ 和任意 $\\sigma\\in S_3$，均有\n$$f_n^{2^i}(\\sigma)=f_n^{2^j}(\\sigma).$$",
+          "title": "Archer–Laudone 猜想 5.9 关于基本双射按二的幂迭代的固定避模式排列计数",
+          "value": "该等式若成立，则对每个排列长度和每个三元模式，当迭代次数沿二的幂增大时，固定避模式排列的计数从第四次迭代起保持不变。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kassie Archer",
+          "Robert P. Laudone"
+        ],
+        "locator": "Section 5, Conjecture 5.9, printed and PDF p. 19. The fixed-avoider count is defined on p. 15, and the fundamental bijection and classical patterns are defined in Section 2, p. 2.",
+        "path": "README.md",
+        "prior_credit": "Kassie Archer and Robert P. Laudone formulated Conjecture 5.9. Their Theorems 5.1, 5.2, 5.3 and 5.5 give fixed-avoider counts for the first and second iterates. On p. 19 they report apparent count coincidences and pose the equality for powers of two starting at four.",
+        "revision": "350ed77b3272583f7bfaa313ab1118184d0b94ef",
+        "sha256": "c1559b7611a358c41c924f972013b832b793b5c195b4cad151d2425fd8d910d7"
+      },
+      "state": "preparing",
+      "target_digest": "2b6758b8e72274684b784eb2a1829c8d64a4e8d6d9d219b5392ab69926b9f32c"
+    }
+  }
 }
